@@ -1,4 +1,4 @@
-const CACHE = 'lissone-rosso-aquilotti-v3';
+const CACHE = 'lissone-rosso-aquilotti-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './squadra-banner.jpg'];
 
 self.addEventListener('install', e => {
@@ -13,8 +13,13 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // La pagina stessa non va mai presa dalla cache HTTP di iOS (che altrimenti
+  // la considera "fresca" per minuti/ore): per il documento HTML forziamo
+  // sempre una richiesta di rete reale, poi aggiorniamo la cache offline.
+  const isDoc = e.request.mode === 'navigate' || e.request.destination === 'document';
+  const req = isDoc ? new Request(e.request.url, { cache: 'no-store' }) : e.request;
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(req).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;

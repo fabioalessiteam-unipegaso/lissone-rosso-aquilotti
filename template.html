@@ -786,7 +786,21 @@ function show(which){
 Object.keys(TABS).forEach(k=>TABS[k].addEventListener('click',e=>{e.preventDefault();show(k)}));
 show(location.hash.replace('#','')||'calendario');
 showG(curG);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  // Su iOS il Service Worker di una PWA installata viene ricontrollato di
+  // rado: forziamo noi il controllo ogni volta che l'app torna in primo
+  // piano, e ricarichiamo la pagina non appena una versione nuova prende il
+  // controllo (così l'aggiornamento è visibile subito, non al giro dopo).
+  let ricaricata=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(ricaricata)return; ricaricata=true; location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible')reg.update().catch(()=>{});
+    });
+  }).catch(()=>{});
+}
 
 /* ---------- Installa come app ---------- */
 (function(){

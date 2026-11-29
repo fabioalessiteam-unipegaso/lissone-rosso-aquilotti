@@ -344,7 +344,7 @@ html.js .view[hidden] { display:none; }
     </div>
   </header>
   <img class="banner" src="squadra-banner.jpg" alt="La squadra Aquilotti Small - Pall. Lissone Rosso" loading="lazy">
-  <p class="upd" id="upd">Ultimo aggiornamento: 29 novembre 2026, 11:02</p>
+  <p class="upd" id="upd">Ultimo aggiornamento: 29 novembre 2026, 11:05</p>
 
   <nav class="tabs" aria-label="Sezioni">
     <a href="#calendario" id="t-cal" aria-current="true">Calendario Rosso</a>
@@ -1053,7 +1053,7 @@ html.js .view[hidden] { display:none; }
       
       <div class="foot" style="margin-top:2px"><span>Gara 18849</span></div>
     </div></article></div></div></div>
-    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 29 novembre 2026, 11:02</p>
+    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 29 novembre 2026, 11:05</p>
   </section>
 
   <section class="view" id="allenamenti">
@@ -1420,7 +1420,7 @@ const GARE = [
 ];
 const GIORNATA_DATA = {"1": "2026-11-14", "2": "2026-11-21", "3": "2026-11-28", "4": "2026-12-12", "5": "2026-12-19", "6": "2027-01-09", "7": "2027-01-16"};
 const PUNTI_FIP = {"AURORA DESIO 94 BLU": 0, "NUOVO BASKET GROANE 2005": 0, "KENNEDY": 0, "POB Binzago SMALL": 0, "GIRAVOLTA": 0, "LISSONE ROSSO": 0, "BASKET CESANO SEVESO BIANCO": 0};
-const AGGIORNATO = "29 novembre 2026, 11:02";
+const AGGIORNATO = "29 novembre 2026, 11:05";
 /* Loghi (facoltativo): cartella "loghi" accanto a index.html, es. 'LISSONE ROSSO': 'loghi/lissone-rosso.png' */
 const LOGHI = {
   'LISSONE ROSSO': 'loghi/lissone-rosso.png',
@@ -1802,7 +1802,21 @@ function show(which){
 Object.keys(TABS).forEach(k=>TABS[k].addEventListener('click',e=>{e.preventDefault();show(k)}));
 show(location.hash.replace('#','')||'calendario');
 showG(curG);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  // Su iOS il Service Worker di una PWA installata viene ricontrollato di
+  // rado: forziamo noi il controllo ogni volta che l'app torna in primo
+  // piano, e ricarichiamo la pagina non appena una versione nuova prende il
+  // controllo (così l'aggiornamento è visibile subito, non al giro dopo).
+  let ricaricata=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(ricaricata)return; ricaricata=true; location.reload();
+  });
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible')reg.update().catch(()=>{});
+    });
+  }).catch(()=>{});
+}
 
 /* ---------- Installa come app ---------- */
 (function(){
