@@ -183,13 +183,14 @@ async function onGaraChange(){
   hA.textContent = g.a; hB.textContent = g.b;
   teamnamesEl.textContent = '';
   saveMsg.textContent = '';
-  fillRows(null);
+  fillRows(g.tp || null); // intanto mostra quanto già noto dal sito (se c'è)
   try{
     const snap = await getDoc(doc(db, 'punteggi_live', String(n)));
     // Firestore non supporta array annidati in array: salviamo i tempi come
     // lista di mappe {a,b}; qui li riportiamo al formato [a,b] per i campi.
+    // Se Firestore non ha ancora nulla per questa gara, resta il dato del sito.
     if (snap.exists()) fillRows(snap.data().tp.map(p => [p.a, p.b]));
-  }catch(e){ /* nessun dato live ancora per questa gara */ }
+  }catch(e){ /* resta il dato del sito già mostrato sopra */ }
 }
 garaSel.addEventListener('change', onGaraChange);
 
