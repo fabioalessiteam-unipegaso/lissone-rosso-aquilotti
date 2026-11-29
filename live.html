@@ -96,6 +96,7 @@ a.back { color:var(--muted); font-size:13px; text-decoration:underline; }
       </div>
       <div id="rows"></div>
       <button id="btnSalva" style="margin-top:10px">Salva punteggio</button>
+      <button class="secondary" id="btnCancella" style="margin-top:10px">Cancella punteggio live di questa partita</button>
       <div class="msg" id="saveMsg"></div>
     </div>
     <button class="secondary" id="btnLogout">Esci</button>
@@ -108,7 +109,7 @@ a.back { color:var(--muted); font-size:13px; text-decoration:underline; }
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -210,6 +211,19 @@ document.getElementById('btnSalva').addEventListener('click', async () => {
       ? `Salvato (${tp.length}/6 tempi). Il sito si aggiorna da solo.`
       : 'Salvato, partita completa. Il sito si aggiorna da solo.';
     saveMsg.className = 'msg ok';
+  }catch(e){
+    saveMsg.textContent = 'Errore: ' + e.message; saveMsg.className = 'msg err';
+  }
+});
+
+document.getElementById('btnCancella').addEventListener('click', async () => {
+  const n = garaSel.value;
+  if (!confirm('Cancellare il punteggio live inserito per questa partita? Il sito tornerà a mostrare solo il dato già noto (se c\'è).')) return;
+  saveMsg.textContent = 'Cancellazione...'; saveMsg.className = 'msg';
+  try{
+    await deleteDoc(doc(db, 'punteggi_live', String(n)));
+    fillRows(GARE.find(x => String(x.n) === String(n))?.tp || null);
+    saveMsg.textContent = 'Cancellato. Il sito si aggiorna da solo.'; saveMsg.className = 'msg ok';
   }catch(e){
     saveMsg.textContent = 'Errore: ' + e.message; saveMsg.className = 'msg err';
   }

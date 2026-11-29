@@ -473,6 +473,10 @@ const nextIdx=blu.findIndex(g=>when(g)>=today);
 const list=document.getElementById('list');
 list.innerHTML='';
 const cardEls={}, cardOpts={};
+// Se un punteggio live viene cancellato (es. era una prova), torniamo a questo
+// dato originale invece di restare bloccati sull'ultimo valore ricevuto.
+const tpOriginale={}; GARE.forEach(g=>{tpOriginale[g.n]=g.tp||null;});
+window.tpOriginale=tpOriginale;
 function computeStats(){
   let V=0,P=0,F=0,S=0;
   blu.forEach(g=>{
@@ -865,10 +869,16 @@ try {
   const db = getFirestore(app);
   onSnapshot(collection(db, 'punteggi_live'), snap => {
     snap.docChanges().forEach(ch => {
+      if (!window.applyPunteggioLive) return;
+      if (ch.type === 'removed') {
+        // Punteggio live rimosso (es. era una prova): torna al dato originale.
+        window.applyPunteggioLive(ch.doc.id, window.tpOriginale?.[ch.doc.id] ?? null);
+        return;
+      }
       const data = ch.doc.data();
       // Firestore non supporta array annidati in array: i tempi sono salvati
       // come lista di mappe {a,b}, qui li riportiamo al formato [a,b] interno.
-      if (data && Array.isArray(data.tp) && window.applyPunteggioLive) {
+      if (data && Array.isArray(data.tp)) {
         const tp = data.tp.map(p => [p.a, p.b]);
         window.applyPunteggioLive(ch.doc.id, tp);
       }
