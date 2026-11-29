@@ -1,4 +1,4 @@
-const CACHE = 'lissone-rosso-aquilotti-v2';
+const CACHE = 'lissone-rosso-aquilotti-v3';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './squadra-banner.jpg'];
 
 self.addEventListener('install', e => {

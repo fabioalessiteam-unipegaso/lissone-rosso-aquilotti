@@ -344,7 +344,7 @@ html.js .view[hidden] { display:none; }
     </div>
   </header>
   <img class="banner" src="squadra-banner.jpg" alt="La squadra Aquilotti Small - Pall. Lissone Rosso" loading="lazy">
-  <p class="upd" id="upd">Ultimo aggiornamento: 27 novembre 2026, 20:41</p>
+  <p class="upd" id="upd">Ultimo aggiornamento: 29 novembre 2026, 11:02</p>
 
   <nav class="tabs" aria-label="Sezioni">
     <a href="#calendario" id="t-cal" aria-current="true">Calendario Rosso</a>
@@ -354,10 +354,10 @@ html.js .view[hidden] { display:none; }
 
   <section class="view" id="calendario">
     <section class="stats" aria-label="Riepilogo">
-      <div class="stat"><b id="sV">1</b><span>Vinte</span></div>
+      <div class="stat"><b id="sV">2</b><span>Vinte</span></div>
       <div class="stat"><b id="sP">0</b><span>Perse</span></div>
-      <div class="stat"><b id="sF">66</b><span>Fatti</span></div>
-      <div class="stat"><b id="sS">18</b><span>Subiti</span></div>
+      <div class="stat"><b id="sF">109</b><span>Fatti</span></div>
+      <div class="stat"><b id="sS">40</b><span>Subiti</span></div>
     </section>
     <div class="editbar">
       <button type="button" class="btn alt" id="icsBtn">📅 Aggiungi al calendario (.ics)</button>
@@ -395,20 +395,21 @@ html.js .view[hidden] { display:none; }
     <div class="row">
       <div class="crest ro"><img src="loghi/lissone-rosso.png" alt="Stemma LISSONE ROSSO"></div>
       <div class="team us">LISSONE ROSSO</div>
-      <div class="score ro" aria-label="Punti LISSONE ROSSO"></div>
+      <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">14</div>
     </div>
     <div class="row">
       <div class="crest ro"><img src="loghi/basket-groane.png" alt="Stemma NUOVO BASKET GROANE 2005"></div>
       <div class="team">NUOVO BASKET GROANE 2005</div>
-      <div class="score ro" aria-label="Punti NUOVO BASKET GROANE 2005"></div>
+      <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) NUOVO BASKET GROANE 2005">10</div>
     </div>
-      
+      <div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div></div></div>
       <div class="foot">
         <span class="tag">Casa</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Parri%20%C2%B7%20Via%20Montegrappa%2C%20Muggi%C3%B2" target="_blank" rel="noopener">Palestra Parri · Via Montegrappa, Muggiò</a>
         <span class="nextflag">Prossima</span>
+        <span class="res w">Vinta</span>
         
-        <button type="button" class="icsone" data-gara="18839" title="Aggiungi questa partita al calendario" aria-label="Aggiungi questa partita al calendario">📅</button>
         <button type="button" class="icsone share" data-gara="18839" title="Condividi" aria-label="Condividi">📤</button>
       </div>
       <div class="foot" style="margin-top:2px"><span class="meteo" id="meteo"></span></div>
@@ -744,14 +745,15 @@ html.js .view[hidden] { display:none; }
     <div class="row">
       <div class="crest ro"><img src="loghi/lissone-rosso.png" alt="Stemma LISSONE ROSSO"></div>
       <div class="team us">LISSONE ROSSO</div>
-      <div class="score ro" aria-label="Punti LISSONE ROSSO"></div>
+      <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">14</div>
     </div>
     <div class="row">
       <div class="crest ro"><img src="loghi/basket-groane.png" alt="Stemma NUOVO BASKET GROANE 2005"></div>
       <div class="team">NUOVO BASKET GROANE 2005</div>
-      <div class="score ro" aria-label="Punti NUOVO BASKET GROANE 2005"></div>
+      <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) NUOVO BASKET GROANE 2005">10</div>
     </div>
-      
+      <div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div></div></div>
       <div class="foot">
         
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Parri%20%C2%B7%20Via%20Montegrappa%2C%20Muggi%C3%B2" target="_blank" rel="noopener">Palestra Parri · Via Montegrappa, Muggiò</a>
@@ -1051,7 +1053,7 @@ html.js .view[hidden] { display:none; }
       
       <div class="foot" style="margin-top:2px"><span>Gara 18849</span></div>
     </div></article></div></div></div>
-    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 27 novembre 2026, 20:41</p>
+    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 29 novembre 2026, 11:02</p>
   </section>
 
   <section class="view" id="allenamenti">
@@ -1218,7 +1220,32 @@ const GARE = [
   "pa": null,
   "pb": null,
   "v": "CASA",
-  "tp": null,
+  "tp": [
+   [
+    2,
+    6
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    10,
+    4
+   ]
+  ],
   "d_ov": null,
   "t_ov": null
  },
@@ -1392,8 +1419,8 @@ const GARE = [
  }
 ];
 const GIORNATA_DATA = {"1": "2026-11-14", "2": "2026-11-21", "3": "2026-11-28", "4": "2026-12-12", "5": "2026-12-19", "6": "2027-01-09", "7": "2027-01-16"};
-const PUNTI_FIP = {"AURORA DESIO 94 BLU": 0, "NUOVO BASKET GROANE 2005": 0, "KENNEDY": 0, "POB Binzago SMALL": 0, "LISSONE ROSSO": 0, "GIRAVOLTA": 0, "BASKET CESANO SEVESO BIANCO": 0};
-const AGGIORNATO = "27 novembre 2026, 20:41";
+const PUNTI_FIP = {"AURORA DESIO 94 BLU": 0, "NUOVO BASKET GROANE 2005": 0, "KENNEDY": 0, "POB Binzago SMALL": 0, "GIRAVOLTA": 0, "LISSONE ROSSO": 0, "BASKET CESANO SEVESO BIANCO": 0};
+const AGGIORNATO = "29 novembre 2026, 11:02";
 /* Loghi (facoltativo): cartella "loghi" accanto a index.html, es. 'LISSONE ROSSO': 'loghi/lissone-rosso.png' */
 const LOGHI = {
   'LISSONE ROSSO': 'loghi/lissone-rosso.png',
@@ -1454,7 +1481,40 @@ const blu=GARE.filter(g=>isBlu(g)).sort((x,y)=>(x.d+(x.t||''))<(y.d+(y.t||''))?-
 const nextIdx=blu.findIndex(g=>when(g)>=today);
 const list=document.getElementById('list');
 list.innerHTML='';
-let V=0,P=0,F=0,S=0,any=false;
+const cardEls={}, cardOpts={};
+function computeStats(){
+  let V=0,P=0,F=0,S=0;
+  blu.forEach(g=>{
+    const tp=tpInfo(g);
+    if(tp){
+      const mine=g.a==='LISSONE ROSSO'?0:1;
+      const us=mine===0?tp.pa:tp.pb, them=mine===0?tp.pb:tp.pa;
+      const usR=mine===0?tp.ra:tp.rb, themR=mine===0?tp.rb:tp.ra;
+      F+=usR;S+=themR; if(us>them)V++; else if(us<them)P++;
+    }else if(playedPunti(g)){
+      const us=g.a==='LISSONE ROSSO'?g.pa:g.pb, them=g.a==='LISSONE ROSSO'?g.pb:g.pa;
+      F+=us;S+=them; if(us>them)V++; else if(us<them)P++;
+    }
+  });
+  document.getElementById('sV').textContent=V;
+  document.getElementById('sP').textContent=P;
+  document.getElementById('sF').textContent=F;
+  document.getElementById('sS').textContent=S;
+}
+// Punteggio inserito a mano dal genitore durante/dopo la partita (vedi live.html),
+// sincronizzato in tempo reale da Firestore: aggiorna la card e le statistiche
+// senza bisogno di ricostruire il sito.
+window.applyPunteggioLive=function(garaId,tpArray){
+  const g=GARE.find(x=>String(x.n)===String(garaId));
+  if(!g)return;
+  g.tp=tpArray;
+  const opts=cardOpts[garaId]||{blu:true};
+  const newEl=matchCard(g,opts);
+  const oldEl=cardEls[garaId];
+  if(oldEl&&oldEl.parentNode)oldEl.replaceWith(newEl);
+  cardEls[garaId]=newEl;
+  computeStats();
+};
 function matchCard(g,opts){
   const done=played(g);
   const tp=tpInfo(g);
@@ -1511,24 +1571,12 @@ function matchCard(g,opts){
   return el;
 }
 blu.forEach((g,i)=>{
-  const tp=tpInfo(g);
-  if(tp){
-    any=true;
-    const mine=g.a==='LISSONE ROSSO'?0:1;
-    const us=mine===0?tp.pa:tp.pb, them=mine===0?tp.pb:tp.pa;
-    const usR=mine===0?tp.ra:tp.rb, themR=mine===0?tp.rb:tp.ra;
-    F+=usR;S+=themR; if(us>them)V++; else if(us<them)P++;
-  }else if(playedPunti(g)){
-    any=true;
-    const us=g.a==='LISSONE ROSSO'?g.pa:g.pb, them=g.a==='LISSONE ROSSO'?g.pb:g.pa;
-    F+=us;S+=them; if(us>them)V++; else if(us<them)P++;
-  }
-  list.appendChild(matchCard(g,{blu:true,next:i===nextIdx}));
+  const opts={blu:true,next:i===nextIdx};
+  const el=matchCard(g,opts);
+  cardEls[g.n]=el; cardOpts[g.n]=opts;
+  list.appendChild(el);
 });
-document.getElementById('sV').textContent=V;
-document.getElementById('sP').textContent=P;
-document.getElementById('sF').textContent=F;
-document.getElementById('sS').textContent=S;
+computeStats();
 
 /* ---------- Meteo prossima partita ---------- */
 (function(){
@@ -1782,6 +1830,36 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   window.addEventListener('appinstalled',()=>{btn.hidden=true});
 })();
 
+</script>
+
+<script type="module">
+// Punteggi inseriti in tempo reale dal genitore (vedi live.html), sincronizzati
+// da Firestore. Lettura pubblica, nessun login richiesto per vedere i dati.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+try {
+  const firebaseConfig = {
+    apiKey: "AIzaSyD9RZjACqJpPggh3FXUwTFod8iuo49QxNU",
+    authDomain: "lissone-rosso-live.firebaseapp.com",
+    projectId: "lissone-rosso-live",
+    storageBucket: "lissone-rosso-live.firebasestorage.app",
+    messagingSenderId: "524875731908",
+    appId: "1:524875731908:web:4b913434c2fec4a4d24a91"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  onSnapshot(collection(db, 'punteggi_live'), snap => {
+    snap.docChanges().forEach(ch => {
+      const data = ch.doc.data();
+      // Firestore non supporta array annidati in array: i tempi sono salvati
+      // come lista di mappe {a,b}, qui li riportiamo al formato [a,b] interno.
+      if (data && Array.isArray(data.tp) && window.applyPunteggioLive) {
+        const tp = data.tp.map(p => [p.a, p.b]);
+        window.applyPunteggioLive(ch.doc.id, tp);
+      }
+    });
+  }, () => { /* offline o rete non disponibile: resta il dato dell'ultimo aggiornamento */ });
+} catch (e) { /* pre-rendering (jsdom) senza rete: ignora, resta il dato statico */ }
 </script>
 
 

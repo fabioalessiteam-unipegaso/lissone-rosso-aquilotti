@@ -147,7 +147,32 @@
    "pa": null,
    "pb": null,
    "v": "CASA",
-   "tp": null,
+   "tp": [
+    [
+     2,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     13,
+     4
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     10,
+     4
+    ]
+   ],
    "d_ov": null,
    "t_ov": null
   },
@@ -320,14 +345,14 @@
    "t_ov": null
   }
  ],
- "aggiornato": "27 novembre 2026, 20:41",
+ "aggiornato": "29 novembre 2026, 11:02",
  "punti": {
   "AURORA DESIO 94 BLU": 0,
   "NUOVO BASKET GROANE 2005": 0,
   "KENNEDY": 0,
   "POB Binzago SMALL": 0,
-  "LISSONE ROSSO": 0,
   "GIRAVOLTA": 0,
+  "LISSONE ROSSO": 0,
   "BASKET CESANO SEVESO BIANCO": 0
  }
 }

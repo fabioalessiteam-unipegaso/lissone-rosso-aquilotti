@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Punteggio live – Pall. Lissone Rosso</title>
+<link rel="icon" href="icon-512.png">
+<meta name="theme-color" content="#0a1628">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #050d1e;
+  --surface:   #0d1f3c;
+  --surface2:  #102240;
+  --ink:       #eef4ff;
+  --muted:     #7a90b8;
+  --subtle:    #2a3f63;
+  --blue:      #e8392f;
+  --blue-glow: rgba(232,57,47,0.35);
+  --blue-light:#ff6b5e;
+  --win:       #00e676;
+  --win-bg:    rgba(0,230,118,0.12);
+  --loss:      #ff5252;
+  --loss-bg:   rgba(255,82,82,0.12);
+  --line2:     rgba(255,255,255,0.06);
+  --input-bg:  rgba(5,13,30,0.8);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+  font-family:'Inter',sans-serif; padding:20px 16px 60px;
+}
+.wrap { max-width:480px; margin:0 auto; }
+h1 { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:30px; margin:0 0 4px; }
+p.sub { color:var(--muted); margin:0 0 24px; font-size:14px; }
+.card {
+  background:var(--surface); border:1px solid var(--line2); border-radius:var(--radius-lg);
+  padding:22px; margin-bottom:16px;
+}
+label { display:block; font-size:12.5px; color:var(--muted); margin:0 0 6px; text-transform:uppercase; letter-spacing:.04em; }
+input[type=email], input[type=password], select {
+  width:100%; padding:11px 12px; border-radius:var(--radius-md); border:1.5px solid var(--subtle);
+  background:var(--input-bg); color:var(--ink); font-size:15px; margin-bottom:16px; font-family:inherit;
+}
+input[type=number] {
+  width:100%; padding:9px 6px; border-radius:10px; border:1.5px solid var(--subtle);
+  background:var(--input-bg); color:var(--ink); font-size:17px; text-align:center;
+  font-family:'Barlow Condensed',sans-serif; font-weight:700;
+}
+button {
+  width:100%; padding:13px; border-radius:var(--radius-md); border:none; cursor:pointer;
+  background:var(--blue); color:#fff; font-size:15px; font-weight:700; font-family:inherit;
+  box-shadow:0 4px 16px var(--blue-glow);
+}
+button:hover { filter:brightness(1.08); }
+button.secondary { background:var(--surface2); border:1px solid var(--subtle); box-shadow:none; color:var(--muted); margin-top:10px; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.msg { font-size:13.5px; margin-top:10px; min-height:18px; }
+.msg.err { color:var(--loss); }
+.msg.ok { color:var(--win); }
+.tempi-grid { display:grid; grid-template-columns:28px 1fr 1fr; gap:8px 10px; align-items:center; margin-bottom:6px; }
+.tempi-grid .th { font-size:11px; color:var(--muted); text-transform:uppercase; text-align:center; }
+.tempi-grid .tn { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; color:var(--muted); text-align:center; }
+.teamnames { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin:14px 0 4px; }
+a.back { color:var(--muted); font-size:13px; text-decoration:underline; }
+#app { display:none; }
+#login { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Punteggio live</h1>
+  <p class="sub">Pall. Lissone Rosso · Aquilotti Small</p>
+
+  <div class="card" id="login">
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="username">
+    <label for="pass">Password</label>
+    <input type="password" id="pass" autocomplete="current-password">
+    <button id="btnLogin">Accedi</button>
+    <div class="msg err" id="loginMsg"></div>
+  </div>
+
+  <div id="app">
+    <div class="card">
+      <label for="gara">Partita</label>
+      <select id="gara"></select>
+      <div class="teamnames" id="teamnames"></div>
+      <div class="tempi-grid">
+        <div class="th"></div><div class="th" id="hA">Casa</div><div class="th" id="hB">Ospite</div>
+      </div>
+      <div id="rows"></div>
+      <button id="btnSalva" style="margin-top:10px">Salva punteggio</button>
+      <div class="msg" id="saveMsg"></div>
+    </div>
+    <button class="secondary" id="btnLogout">Esci</button>
+  </div>
+
+  <p style="margin-top:20px"><a class="back" href="./index.html">← Torna al sito</a></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD9RZjACqJpPggh3FXUwTFod8iuo49QxNU",
+  authDomain: "lissone-rosso-live.firebaseapp.com",
+  projectId: "lissone-rosso-live",
+  storageBucket: "lissone-rosso-live.firebasestorage.app",
+  messagingSenderId: "524875731908",
+  appId: "1:524875731908:web:4b913434c2fec4a4d24a91"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginEl = document.getElementById('login');
+const appEl = document.getElementById('app');
+const loginMsg = document.getElementById('loginMsg');
+const saveMsg = document.getElementById('saveMsg');
+const garaSel = document.getElementById('gara');
+const rowsEl = document.getElementById('rows');
+const teamnamesEl = document.getElementById('teamnames');
+const hA = document.getElementById('hA'), hB = document.getElementById('hB');
+
+let GARE = [];
+
+function buildRows(){
+  rowsEl.innerHTML = '';
+  for (let i = 1; i <= 6; i++){
+    const row = document.createElement('div');
+    row.className = 'tempi-grid';
+    row.innerHTML = `<div class="tn">${i}</div>
+      <div><input type="number" min="0" max="99" data-t="${i-1}" data-side="a"></div>
+      <div><input type="number" min="0" max="99" data-t="${i-1}" data-side="b"></div>`;
+    rowsEl.appendChild(row);
+  }
+}
+buildRows();
+
+function readRows(){
+  const tp = [];
+  for (let i = 0; i < 6; i++){
+    const a = rowsEl.querySelector(`input[data-t="${i}"][data-side="a"]`).value;
+    const b = rowsEl.querySelector(`input[data-t="${i}"][data-side="b"]`).value;
+    if (a === '' || b === '') return null;
+    tp.push([parseInt(a,10), parseInt(b,10)]);
+  }
+  return tp;
+}
+function fillRows(tp){
+  for (let i = 0; i < 6; i++){
+    rowsEl.querySelector(`input[data-t="${i}"][data-side="a"]`).value = tp && tp[i] ? tp[i][0] : '';
+    rowsEl.querySelector(`input[data-t="${i}"][data-side="b"]`).value = tp && tp[i] ? tp[i][1] : '';
+  }
+}
+
+async function loadGare(){
+  const res = await fetch('./dati.json', {cache:'no-store'});
+  const data = await res.json();
+  GARE = data.gare
+    .filter(g => g.a === 'LISSONE ROSSO' || g.b === 'LISSONE ROSSO')
+    .sort((x,y) => (x.d||'') < (y.d||'') ? 1 : -1); // più recenti/prossime in cima
+  garaSel.innerHTML = GARE.map(g =>
+    `<option value="${g.n}">${g.d||'?'} · ${g.a} - ${g.b} (gara ${g.n})</option>`
+  ).join('');
+  await onGaraChange();
+}
+
+async function onGaraChange(){
+  const n = garaSel.value;
+  const g = GARE.find(x => String(x.n) === String(n));
+  if (!g) return;
+  hA.textContent = g.a; hB.textContent = g.b;
+  teamnamesEl.textContent = '';
+  saveMsg.textContent = '';
+  fillRows(null);
+  try{
+    const snap = await getDoc(doc(db, 'punteggi_live', String(n)));
+    // Firestore non supporta array annidati in array: salviamo i tempi come
+    // lista di mappe {a,b}; qui li riportiamo al formato [a,b] per i campi.
+    if (snap.exists()) fillRows(snap.data().tp.map(p => [p.a, p.b]));
+  }catch(e){ /* nessun dato live ancora per questa gara */ }
+}
+garaSel.addEventListener('change', onGaraChange);
+
+document.getElementById('btnSalva').addEventListener('click', async () => {
+  const n = garaSel.value;
+  const g = GARE.find(x => String(x.n) === String(n));
+  const tp = readRows();
+  if (!tp){ saveMsg.textContent = 'Compila tutti e 6 i tempi (anche 0).'; saveMsg.className='msg err'; return; }
+  saveMsg.textContent = 'Salvataggio...'; saveMsg.className = 'msg';
+  try{
+    await setDoc(doc(db, 'punteggi_live', String(n)), {
+      a: g.a, b: g.b, tp: tp.map(([a,b]) => ({a,b})), aggiornato: serverTimestamp()
+    });
+    saveMsg.textContent = 'Salvato. Il sito si aggiorna da solo.'; saveMsg.className = 'msg ok';
+  }catch(e){
+    saveMsg.textContent = 'Errore: ' + e.message; saveMsg.className = 'msg err';
+  }
+});
+
+document.getElementById('btnLogin').addEventListener('click', async () => {
+  loginMsg.textContent = '';
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('pass').value;
+  try{
+    await signInWithEmailAndPassword(auth, email, pass);
+  }catch(e){
+    loginMsg.textContent = 'Accesso non riuscito. Controlla email e password.';
+  }
+});
+document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+
+onAuthStateChanged(auth, async user => {
+  if (user){
+    loginEl.style.display = 'none';
+    appEl.style.display = 'block';
+    await loadGare();
+  } else {
+    loginEl.style.display = 'block';
+    appEl.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
