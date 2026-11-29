@@ -148,11 +148,13 @@ function buildRows(){
 buildRows();
 
 function readRows(){
+  // Si può salvare anche a partita in corso: si fermano al primo tempo
+  // non ancora compilato (devono essere in ordine, dal primo in poi).
   const tp = [];
   for (let i = 0; i < 6; i++){
     const a = rowsEl.querySelector(`input[data-t="${i}"][data-side="a"]`).value;
     const b = rowsEl.querySelector(`input[data-t="${i}"][data-side="b"]`).value;
-    if (a === '' || b === '') return null;
+    if (a === '' || b === '') break;
     tp.push([parseInt(a,10), parseInt(b,10)]);
   }
   return tp;
@@ -198,13 +200,16 @@ document.getElementById('btnSalva').addEventListener('click', async () => {
   const n = garaSel.value;
   const g = GARE.find(x => String(x.n) === String(n));
   const tp = readRows();
-  if (!tp){ saveMsg.textContent = 'Compila tutti e 6 i tempi (anche 0).'; saveMsg.className='msg err'; return; }
+  if (tp.length === 0){ saveMsg.textContent = 'Inserisci almeno il 1° tempo (anche 0-0).'; saveMsg.className='msg err'; return; }
   saveMsg.textContent = 'Salvataggio...'; saveMsg.className = 'msg';
   try{
     await setDoc(doc(db, 'punteggi_live', String(n)), {
       a: g.a, b: g.b, tp: tp.map(([a,b]) => ({a,b})), aggiornato: serverTimestamp()
     });
-    saveMsg.textContent = 'Salvato. Il sito si aggiorna da solo.'; saveMsg.className = 'msg ok';
+    saveMsg.textContent = tp.length < 6
+      ? `Salvato (${tp.length}/6 tempi). Il sito si aggiorna da solo.`
+      : 'Salvato, partita completa. Il sito si aggiorna da solo.';
+    saveMsg.className = 'msg ok';
   }catch(e){
     saveMsg.textContent = 'Errore: ' + e.message; saveMsg.className = 'msg err';
   }
