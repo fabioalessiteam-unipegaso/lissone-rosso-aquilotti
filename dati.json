@@ -200,7 +200,32 @@
    "pa": null,
    "pb": null,
    "v": "Palazzetto Don Ghezzi · Via Manzoni 23, Cesano Maderno",
-   "tp": null,
+   "tp": [
+    [
+     1,
+     12
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     2
+    ]
+   ],
    "d_ov": null,
    "t_ov": null
   },
@@ -345,7 +370,7 @@
    "t_ov": null
   }
  ],
- "aggiornato": "29 novembre 2026, 11:02",
+ "aggiornato": "16 dicembre 2026, 20:20",
  "punti": {
   "AURORA DESIO 94 BLU": 0,
   "NUOVO BASKET GROANE 2005": 0,

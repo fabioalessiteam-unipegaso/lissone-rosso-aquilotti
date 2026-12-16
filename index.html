@@ -251,6 +251,8 @@ body::after {
 .res.w { display:inline-block; background:var(--win-bg); color:var(--win); border:1px solid rgba(0,230,118,.3); }
 .res.l { display:inline-block; background:var(--loss-bg); color:var(--loss); border:1px solid rgba(255,82,82,.3); }
 .res.d { display:inline-block; background:var(--line2); color:var(--muted); }
+.res.live { display:inline-flex; align-items:center; gap:5px; background:var(--orange-glow); color:var(--orange-light); border:1px solid rgba(255,122,32,.4); }
+.res.live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--orange); box-shadow:0 0 6px var(--orange); animation:pulse-dot 1.5s infinite; }
 .tempi { margin-top:8px; }
 .tempi-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:5px; }
 .tptable { display:flex; flex-direction:column; gap:4px; }
@@ -258,6 +260,11 @@ body::after {
 .tbox { width:26px; height:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:var(--surface2); border:1px solid var(--line2); color:var(--muted); }
 .tbox.us { background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); color:var(--blue-light); }
 .match.next { border-color: rgba(255,122,32,0.5); box-shadow: 0 0 0 1px rgba(255,122,32,0.2), inset 0 0 20px rgba(255,122,32,0.04); }
+.match.live { border-color: rgba(255,122,32,0.6); animation: live-pulse 1.8s ease-in-out infinite; }
+@keyframes live-pulse {
+  0%,100% { box-shadow: 0 0 0 1px rgba(255,122,32,0.25), 0 0 16px rgba(255,122,32,0.15); }
+  50% { box-shadow: 0 0 0 2px rgba(255,122,32,0.55), 0 0 28px rgba(255,122,32,0.35); }
+}
 .nextflag { font-weight:700; color:var(--orange); font-size:11.5px; display:flex; align-items:center; gap:4px; letter-spacing:.04em; text-transform:uppercase; }
 .nextflag::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--orange); box-shadow:0 0 6px var(--orange); animation:pulse-dot 1.5s infinite; }
 .note { margin:18px 2px 0; font-size:13px; color:var(--muted); }
@@ -344,7 +351,7 @@ html.js .view[hidden] { display:none; }
     </div>
   </header>
   <img class="banner" src="squadra-banner.jpg" alt="La squadra Aquilotti Small - Pall. Lissone Rosso" loading="lazy">
-  <p class="upd" id="upd">Ultimo aggiornamento: 29 novembre 2026, 11:05</p>
+  <p class="upd" id="upd">Ultimo aggiornamento: 16 dicembre 2026, 20:20</p>
 
   <nav class="tabs" aria-label="Sezioni">
     <a href="#calendario" id="t-cal" aria-current="true">Calendario Rosso</a>
@@ -354,10 +361,10 @@ html.js .view[hidden] { display:none; }
 
   <section class="view" id="calendario">
     <section class="stats" aria-label="Riepilogo">
-      <div class="stat"><b id="sV">2</b><span>Vinte</span></div>
+      <div class="stat"><b id="sV">3</b><span>Vinte</span></div>
       <div class="stat"><b id="sP">0</b><span>Perse</span></div>
-      <div class="stat"><b id="sF">109</b><span>Fatti</span></div>
-      <div class="stat"><b id="sS">40</b><span>Subiti</span></div>
+      <div class="stat"><b id="sF">149</b><span>Fatti</span></div>
+      <div class="stat"><b id="sS">58</b><span>Subiti</span></div>
     </section>
     <div class="editbar">
       <button type="button" class="btn alt" id="icsBtn">📅 Aggiungi al calendario (.ics)</button>
@@ -377,7 +384,7 @@ html.js .view[hidden] { display:none; }
       <div class="team us">LISSONE ROSSO</div>
       <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">17</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
       <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">10</span><span class="tbox us">16</span><span class="tbox us">10</span><span class="tbox">4</span><span class="tbox us">12</span><span class="tbox us">14</span></div></div></div>
       <div class="foot">
         <span class="tag">Trasferta</span>
@@ -389,7 +396,7 @@ html.js .view[hidden] { display:none; }
       </div>
       
       <div class="foot" style="margin-top:2px"><span>Gara 18835</span></div>
-    </div></article><article class="match home next"><div class="date"><span class="dow">dom</span><span class="day">29</span><span class="mon">nov</span><span class="time">10:00</span></div>
+    </div></article><article class="match home"><div class="date"><span class="dow">dom</span><span class="day">29</span><span class="mon">nov</span><span class="time">10:00</span></div>
     <div class="body">
       
     <div class="row">
@@ -402,17 +409,17 @@ html.js .view[hidden] { display:none; }
       <div class="team">NUOVO BASKET GROANE 2005</div>
       <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) NUOVO BASKET GROANE 2005">10</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
       <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div></div></div>
       <div class="foot">
         <span class="tag">Casa</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Parri%20%C2%B7%20Via%20Montegrappa%2C%20Muggi%C3%B2" target="_blank" rel="noopener">Palestra Parri · Via Montegrappa, Muggiò</a>
-        <span class="nextflag">Prossima</span>
+        
         <span class="res w">Vinta</span>
         
         <button type="button" class="icsone share" data-gara="18839" title="Condividi" aria-label="Condividi">📤</button>
       </div>
-      <div class="foot" style="margin-top:2px"><span class="meteo" id="meteo"></span></div>
+      
       <div class="foot" style="margin-top:2px"><span>Gara 18839</span></div>
     </div></article><article class="match"><div class="date"><span class="dow">sab</span><span class="day">12</span><span class="mon">dic</span><span class="time">14:30</span></div>
     <div class="body">
@@ -420,25 +427,26 @@ html.js .view[hidden] { display:none; }
     <div class="row">
       <div class="crest ro"><img src="loghi/pob-binzago.png" alt="Stemma POB Binzago SMALL"></div>
       <div class="team">POB Binzago SMALL</div>
-      <div class="score ro" aria-label="Punti POB Binzago SMALL"></div>
+      <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) POB Binzago SMALL">9</div>
     </div>
     <div class="row">
       <div class="crest ro"><img src="loghi/lissone-rosso.png" alt="Stemma LISSONE ROSSO"></div>
       <div class="team us">LISSONE ROSSO</div>
-      <div class="score ro" aria-label="Punti LISSONE ROSSO"></div>
+      <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">15</div>
     </div>
-      
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">1</span><span class="tbox">0</span><span class="tbox">6</span><span class="tbox">4</span><span class="tbox">3</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">12</span><span class="tbox us">6</span><span class="tbox">6</span><span class="tbox us">6</span><span class="tbox us">8</span><span class="tbox">2</span></div></div></div>
       <div class="foot">
         <span class="tag">Trasferta</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palazzetto%20Don%20Ghezzi%20%C2%B7%20Via%20Manzoni%2023%2C%20Cesano%20Maderno" target="_blank" rel="noopener">Palazzetto Don Ghezzi · Via Manzoni 23, Cesano Maderno</a>
         
+        <span class="res w">Vinta</span>
         
-        <button type="button" class="icsone" data-gara="18841" title="Aggiungi questa partita al calendario" aria-label="Aggiungi questa partita al calendario">📅</button>
         <button type="button" class="icsone share" data-gara="18841" title="Condividi" aria-label="Condividi">📤</button>
       </div>
       
       <div class="foot" style="margin-top:2px"><span>Gara 18841</span></div>
-    </div></article><article class="match"><div class="date"><span class="dow">sab</span><span class="day">19</span><span class="mon">dic</span><span class="time">10:30</span></div>
+    </div></article><article class="match next"><div class="date"><span class="dow">sab</span><span class="day">19</span><span class="mon">dic</span><span class="time">10:30</span></div>
     <div class="body">
       
     <div class="row">
@@ -455,12 +463,12 @@ html.js .view[hidden] { display:none; }
       <div class="foot">
         <span class="tag">Trasferta</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Altopiano%20%C2%B7%20Via%20Groane%2C%2010%2C%20Seveso" target="_blank" rel="noopener">Palestra Altopiano · Via Groane, 10, Seveso</a>
-        
+        <span class="nextflag">Prossima</span>
         
         <button type="button" class="icsone" data-gara="18845" title="Aggiungi questa partita al calendario" aria-label="Aggiungi questa partita al calendario">📅</button>
         <button type="button" class="icsone share" data-gara="18845" title="Condividi" aria-label="Condividi">📤</button>
       </div>
-      
+      <div class="foot" style="margin-top:2px"><span class="meteo" id="meteo"></span></div>
       <div class="foot" style="margin-top:2px"><span>Gara 18845</span></div>
     </div></article><article class="match home"><div class="date"><span class="dow">dom</span><span class="day">10</span><span class="mon">gen</span><span class="time">10:00</span></div>
     <div class="body">
@@ -518,7 +526,7 @@ html.js .view[hidden] { display:none; }
     <p class="sub">Qualificazione · 7 squadre, girone unico</p>
     <div class="tablewrap">
       <table class="cl" id="cl">
-        <thead><tr><th></th><th class="sq">Squadra</th><th>G</th><th>V</th><th>P</th><th class="c-pp">PF</th><th class="c-pp">PS</th><th>+/−</th><th id="thPunti">Punti</th></tr></thead>
+        <thead><tr><th></th><th class="sq">Squadra</th><th>G</th><th>V</th><th>P</th><th class="c-pp">PF</th><th class="c-pp">PS</th><th>+/-</th><th id="thPunti">Punti</th></tr></thead>
         <tbody id="clbody"><tr><td class="pos">1</td>
     <td class="sq"><div class="sqin"><div class="crest ro"><img src="loghi/aurora-desio-94.png" alt="Stemma AURORA DESIO 94 BLU"></div><b>AURORA DESIO 94 BLU</b></div></td>
     <td>0</td><td>0</td><td>0</td><td class="c-pp">0</td><td class="c-pp">0</td><td>0</td>
@@ -543,7 +551,7 @@ html.js .view[hidden] { display:none; }
     </tr></tbody>
       </table>
     </div>
-    <p class="legend" id="clLegend"><b>G</b> partite giocate · <b>V</b> vinte · <b>P</b> perse · <b>PF</b> punti fatti · <b>PS</b> punti subiti (su schermi larghi) · <b>+/−</b> differenza tra punti fatti e subiti. Ordine per vittorie; a parità, differenza punti e poi l'ordine della FIP (la classifica a punteggio ufficiale è su fip.it).</p>
+    <p class="legend" id="clLegend"><b>G</b> partite giocate · <b>V</b> vinte · <b>P</b> perse · <b>PF</b> punti fatti · <b>PS</b> punti subiti (su schermi larghi) · <b>+/-</b> differenza tra punti fatti e subiti. Ordine per vittorie; a parità, differenza punti e poi l'ordine della FIP (la classifica a punteggio ufficiale è su fip.it).</p>
 
     <div class="gsel"><button type="button" id="gprev" aria-label="Giornata precedente">‹</button><select id="gsel" aria-label="Scegli la giornata"><option value="1">1ª andata · 14 nov</option><option value="2">2ª andata · 21 nov</option><option value="3">3ª andata · 28 nov</option><option value="4">1ª ritorno · 12 dic</option><option value="5">2ª ritorno · 19 dic</option><option value="6">3ª ritorno · 9 gen</option><option value="7">4ª ritorno · 16 gen</option></select><button type="button" id="gnext" aria-label="Giornata successiva">›</button></div>
     <div id="gare"><div class="gblock" data-g="1"><h3 class="gio">1ª giornata di andata · 14 novembre</h3><div class="list"><article class="match"><div class="date"><span class="dow">sab</span><span class="day">14</span><span class="mon">nov</span><span class="time">16:00</span></div>
@@ -655,7 +663,7 @@ html.js .view[hidden] { display:none; }
       <div class="team us">LISSONE ROSSO</div>
       <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">17</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
       <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">10</span><span class="tbox us">16</span><span class="tbox us">10</span><span class="tbox">4</span><span class="tbox us">12</span><span class="tbox us">14</span></div></div></div>
       <div class="foot">
         
@@ -752,7 +760,7 @@ html.js .view[hidden] { display:none; }
       <div class="team">NUOVO BASKET GROANE 2005</div>
       <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) NUOVO BASKET GROANE 2005">10</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
       <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div></div></div>
       <div class="foot">
         
@@ -794,14 +802,15 @@ html.js .view[hidden] { display:none; }
     <div class="row">
       <div class="crest ro"><img src="loghi/pob-binzago.png" alt="Stemma POB Binzago SMALL"></div>
       <div class="team">POB Binzago SMALL</div>
-      <div class="score ro" aria-label="Punti POB Binzago SMALL"></div>
+      <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) POB Binzago SMALL">9</div>
     </div>
     <div class="row">
       <div class="crest ro"><img src="loghi/lissone-rosso.png" alt="Stemma LISSONE ROSSO"></div>
       <div class="team us">LISSONE ROSSO</div>
-      <div class="score ro" aria-label="Punti LISSONE ROSSO"></div>
+      <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">15</div>
     </div>
-      
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">1</span><span class="tbox">0</span><span class="tbox">6</span><span class="tbox">4</span><span class="tbox">3</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">12</span><span class="tbox us">6</span><span class="tbox">6</span><span class="tbox us">6</span><span class="tbox us">8</span><span class="tbox">2</span></div></div></div>
       <div class="foot">
         
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palazzetto%20Don%20Ghezzi%20%C2%B7%20Via%20Manzoni%2023%2C%20Cesano%20Maderno" target="_blank" rel="noopener">Palazzetto Don Ghezzi · Via Manzoni 23, Cesano Maderno</a>
@@ -1053,7 +1062,7 @@ html.js .view[hidden] { display:none; }
       
       <div class="foot" style="margin-top:2px"><span>Gara 18849</span></div>
     </div></article></div></div></div>
-    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 29 novembre 2026, 11:05</p>
+    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 16 dicembre 2026, 20:20</p>
   </section>
 
   <section class="view" id="allenamenti">
@@ -1273,7 +1282,32 @@ const GARE = [
   "pa": null,
   "pb": null,
   "v": "Palazzetto Don Ghezzi · Via Manzoni 23, Cesano Maderno",
-  "tp": null,
+  "tp": [
+   [
+    1,
+    12
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    2
+   ]
+  ],
   "d_ov": null,
   "t_ov": null
  },
@@ -1420,7 +1454,7 @@ const GARE = [
 ];
 const GIORNATA_DATA = {"1": "2026-11-14", "2": "2026-11-21", "3": "2026-11-28", "4": "2026-12-12", "5": "2026-12-19", "6": "2027-01-09", "7": "2027-01-16"};
 const PUNTI_FIP = {"AURORA DESIO 94 BLU": 0, "NUOVO BASKET GROANE 2005": 0, "KENNEDY": 0, "POB Binzago SMALL": 0, "GIRAVOLTA": 0, "LISSONE ROSSO": 0, "BASKET CESANO SEVESO BIANCO": 0};
-const AGGIORNATO = "29 novembre 2026, 11:05";
+const AGGIORNATO = "16 dicembre 2026, 20:20";
 /* Loghi (facoltativo): cartella "loghi" accanto a index.html, es. 'LISSONE ROSSO': 'loghi/lissone-rosso.png' */
 const LOGHI = {
   'LISSONE ROSSO': 'loghi/lissone-rosso.png',
@@ -1482,6 +1516,10 @@ const nextIdx=blu.findIndex(g=>when(g)>=today);
 const list=document.getElementById('list');
 list.innerHTML='';
 const cardEls={}, cardOpts={};
+// Se un punteggio live viene cancellato (es. era una prova), torniamo a questo
+// dato originale invece di restare bloccati sull'ultimo valore ricevuto.
+const tpOriginale={}; GARE.forEach(g=>{tpOriginale[g.n]=g.tp||null;});
+window.tpOriginale=tpOriginale;
 function computeStats(){
   let V=0,P=0,F=0,S=0;
   blu.forEach(g=>{
@@ -1514,6 +1552,11 @@ window.applyPunteggioLive=function(garaId,tpArray){
   if(oldEl&&oldEl.parentNode)oldEl.replaceWith(newEl);
   cardEls[garaId]=newEl;
   computeStats();
+  // Partita in corso: porta l'attenzione sulla card (si vede anche se la
+  // pagina era già aperta su un'altra sezione del calendario).
+  if(newEl.classList.contains('live')){
+    setTimeout(()=>newEl.scrollIntoView({behavior:'smooth',block:'center'}),300);
+  }
 };
 function matchCard(g,opts){
   const done=played(g);
@@ -1522,12 +1565,17 @@ function matchCard(g,opts){
   const dt=g.d?when(g):null;
   const home=g.a==='LISSONE ROSSO'&&true;
   const homeGame=(venue(g)===CASA);
+  const inCorso=tp&&g.tp.length<6;
   let badge='';
   if(opts.blu&&done){
-    const us=g.a==='LISSONE ROSSO'?pa:pb, them=g.a==='LISSONE ROSSO'?pb:pa;
-    if(us>them)badge='<span class="res w">Vinta</span>';
-    else if(us<them)badge='<span class="res l">Persa</span>';
-    else badge='<span class="res d">Pari</span>';
+    if(inCorso){
+      badge='<span class="res live">In corso</span>';
+    }else{
+      const us=g.a==='LISSONE ROSSO'?pa:pb, them=g.a==='LISSONE ROSSO'?pb:pa;
+      if(us>them)badge='<span class="res w">Vinta</span>';
+      else if(us<them)badge='<span class="res l">Persa</span>';
+      else badge='<span class="res d">Pari</span>';
+    }
   }
   const win=done?(pa>pb?'a':(pb>pa?'b':'')):'';
   const row=(side,name,pt)=>`
@@ -1544,14 +1592,14 @@ function matchCard(g,opts){
       const winCls=(mv>ov&&idx===mine)?' us':'';
       return `<span class="tbox${winCls}">${mv}</span>`;
     }).join('');
-    tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (6) · canestri reali</span>
+    tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (${g.tp.length}/6) · canestri reali</span>
       <div class="tptable"><div class="tprow">${cellRow(0)}</div><div class="tprow">${cellRow(1)}</div></div></div>`;
   }
   const dateBlock=dt
     ?`<div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="day">${dt.getDate()}</span><span class="mon">${MON[dt.getMonth()]}</span>${g.t?`<span class="time">${g.t}</span>`:''}</div>`
     :`<div class="date dateg"><span class="dow">giornata</span><span class="day">${g.g}</span><span class="mon">andata</span></div>`;
   const el=document.createElement('article');
-  el.className='match'+(homeGame?' home':'')+(opts.next?' next':'');
+  el.className='match'+(homeGame?' home':'')+(opts.next?' next':'')+(inCorso?' live':'');
   const v=venue(g);
   el.innerHTML=`${dateBlock}
     <div class="body">
@@ -1729,12 +1777,12 @@ rows.sort(haPunti
   ?(x,y)=>(y.pt??-1)-(x.pt??-1)||y.df-x.df||ORDINE_FIP.indexOf(x.n)-ORDINE_FIP.indexOf(y.n)
   :(x,y)=>y.v-x.v||y.df-x.df||ORDINE_FIP.indexOf(x.n)-ORDINE_FIP.indexOf(y.n));
 document.getElementById('thPunti').hidden=!haPunti;
-if(haPunti)document.getElementById('clLegend').innerHTML='<b>G</b> partite giocate · <b>V</b> vinte · <b>P</b> perse · <b>PF</b> punti fatti · <b>PS</b> punti subiti (su schermi larghi) · <b>+/−</b> differenza tra punti fatti e subiti · <b>Punti</b> in classifica (fonte: FIP). A parità di punti l\'ordine è quello della FIP.';
+if(haPunti)document.getElementById('clLegend').innerHTML='<b>G</b> partite giocate · <b>V</b> vinte · <b>P</b> perse · <b>PF</b> punti fatti · <b>PS</b> punti subiti (su schermi larghi) · <b>+/-</b> differenza tra punti fatti e subiti · <b>Punti</b> in classifica (fonte: FIP). A parità di punti l\'ordine è quello della FIP.';
 const cb=document.getElementById('clbody'); cb.innerHTML='';
 rows.forEach((t,i)=>{
   const tr=document.createElement('tr');
   if(t.n==='LISSONE ROSSO') tr.className='us';
-  const d=t.df>0?`<span class="diffp">+${t.df}</span>`:(t.df<0?`<span class="diffn">−${Math.abs(t.df)}</span>`:'0');
+  const d=t.df>0?`<span class="diffp">+${t.df}</span>`:(t.df<0?`<span class="diffn">-${Math.abs(t.df)}</span>`:'0');
   tr.innerHTML=`<td class="pos">${i+1}</td>
     <td class="sq"><div class="sqin"><div class="crest ro">${crestInner(t.n)}</div><b>${t.n}</b></div></td>
     <td>${t.g}</td><td>${t.v}</td><td>${t.p}</td><td class="c-pp">${t.pf}</td><td class="c-pp">${t.ps}</td><td>${d}</td>
@@ -1864,10 +1912,16 @@ try {
   const db = getFirestore(app);
   onSnapshot(collection(db, 'punteggi_live'), snap => {
     snap.docChanges().forEach(ch => {
+      if (!window.applyPunteggioLive) return;
+      if (ch.type === 'removed') {
+        // Punteggio live rimosso (es. era una prova): torna al dato originale.
+        window.applyPunteggioLive(ch.doc.id, window.tpOriginale?.[ch.doc.id] ?? null);
+        return;
+      }
       const data = ch.doc.data();
       // Firestore non supporta array annidati in array: i tempi sono salvati
       // come lista di mappe {a,b}, qui li riportiamo al formato [a,b] interno.
-      if (data && Array.isArray(data.tp) && window.applyPunteggioLive) {
+      if (data && Array.isArray(data.tp)) {
         const tp = data.tp.map(p => [p.a, p.b]);
         window.applyPunteggioLive(ch.doc.id, tp);
       }
