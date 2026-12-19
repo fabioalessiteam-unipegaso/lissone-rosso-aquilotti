@@ -261,9 +261,9 @@ body::after {
 .tprow { display:flex; gap:4px; }
 .tbox { width:26px; height:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:var(--surface2); border:1px solid var(--line2); color:var(--muted); }
 .tbox.us { background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); color:var(--blue-light); }
-.totali { display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
-.totali-val { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; color:var(--ink); }
-.totali-hint { font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface2); border:1px solid var(--line2); border-radius:999px; padding:2px 9px; text-transform:uppercase; letter-spacing:.03em; }
+.tbox-tot { width:34px; height:28px; font-size:15px; font-family:'Barlow Condensed',sans-serif; font-weight:800; margin-left:7px; background:var(--surface); border-color:var(--subtle); color:var(--ink); }
+.tbox-tot.us { background:rgba(232,57,47,.2); border-color:rgba(232,57,47,.5); color:var(--blue-light); }
+.totali-hint { margin-top:8px; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface2); border:1px solid var(--line2); border-radius:999px; padding:3px 10px; display:inline-block; }
 .totali-hint.us { color:var(--blue-light); background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); }
 .match.next { border-color: rgba(255,122,32,0.5); box-shadow: 0 0 0 1px rgba(255,122,32,0.2), inset 0 0 20px rgba(255,122,32,0.04); }
 .match.live { border-color: rgba(255,122,32,0.6); animation: live-pulse 1.8s ease-in-out infinite; }
@@ -548,24 +548,27 @@ function matchCard(g,opts){
   let tempiHtml='';
   if(tp){
     const mine=g.a==='LISSONE ROSSO'?0:1;
-    const cellRow=idx=>g.tp.map(p=>{
-      const mv=p[idx], ov=p[1-idx];
-      const winCls=(mv>ov&&idx===mine)?' us':'';
-      return `<span class="tbox${winCls}">${mv}</span>`;
-    }).join('');
-    // Totale canestri reali: utile soprattutto quando il punteggio ufficiale
-    // (regola 3-2-1) è in parità, per sapere subito chi ha segnato di più.
+    // Totale canestri reali come "settima colonna" affiancata ai tempi: utile
+    // soprattutto quando il punteggio ufficiale (regola 3-2-1) è in parità,
+    // per sapere subito chi ha segnato di più.
+    const tot=[tp.ra,tp.rb];
+    const cellRow=idx=>{
+      const boxes=g.tp.map(p=>{
+        const mv=p[idx], ov=p[1-idx];
+        const winCls=(mv>ov&&idx===mine)?' us':'';
+        return `<span class="tbox${winCls}">${mv}</span>`;
+      }).join('');
+      const totWinCls=(tot[idx]>tot[1-idx]&&idx===mine)?' us':'';
+      return `${boxes}<span class="tbox tbox-tot${totWinCls}">${tot[idx]}</span>`;
+    };
     const pareggioUff=pa===pb;
     const leadSide=tp.ra>tp.rb?'a':(tp.rb>tp.ra?'b':'');
     const leadName=leadSide==='a'?g.a:(leadSide==='b'?g.b:'');
-    const totaliHtml=`<div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">${tp.ra} - ${tp.rb}</span>
-      ${pareggioUff&&leadSide?`<span class="totali-hint${leadName==='LISSONE ROSSO'?' us':''}">avanti ${leadName}</span>`:''}
-    </div>`;
-    tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (${g.tp.length}/6) · canestri reali</span>
+    const hintHtml=pareggioUff&&leadSide
+      ?`<div class="totali-hint${leadName==='LISSONE ROSSO'?' us':''}">Pari a tempi: avanti nei canestri ${leadName}</div>`:'';
+    tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (${g.tp.length}/6) · canestri reali, totale a destra</span>
       <div class="tptable"><div class="tprow">${cellRow(0)}</div><div class="tprow">${cellRow(1)}</div></div>
-      ${totaliHtml}</div>`;
+      ${hintHtml}</div>`;
   }
   const dateBlock=dt
     ?`<div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="day">${dt.getDate()}</span><span class="mon">${MON[dt.getMonth()]}</span>${g.t?`<span class="time">${g.t}</span>`:''}</div>`

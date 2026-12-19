@@ -259,9 +259,9 @@ body::after {
 .tprow { display:flex; gap:4px; }
 .tbox { width:26px; height:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:var(--surface2); border:1px solid var(--line2); color:var(--muted); }
 .tbox.us { background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); color:var(--blue-light); }
-.totali { display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
-.totali-val { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; color:var(--ink); }
-.totali-hint { font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface2); border:1px solid var(--line2); border-radius:999px; padding:2px 9px; text-transform:uppercase; letter-spacing:.03em; }
+.tbox-tot { width:34px; height:28px; font-size:15px; font-family:'Barlow Condensed',sans-serif; font-weight:800; margin-left:7px; background:var(--surface); border-color:var(--subtle); color:var(--ink); }
+.tbox-tot.us { background:rgba(232,57,47,.2); border-color:rgba(232,57,47,.5); color:var(--blue-light); }
+.totali-hint { margin-top:8px; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface2); border:1px solid var(--line2); border-radius:999px; padding:3px 10px; display:inline-block; }
 .totali-hint.us { color:var(--blue-light); background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); }
 .match.next { border-color: rgba(255,122,32,0.5); box-shadow: 0 0 0 1px rgba(255,122,32,0.2), inset 0 0 20px rgba(255,122,32,0.04); }
 .match.live { border-color: rgba(255,122,32,0.6); animation: live-pulse 1.8s ease-in-out infinite; }
@@ -355,7 +355,7 @@ html.js .view[hidden] { display:none; }
     </div>
   </header>
   <img class="banner" src="squadra-banner.jpg" alt="La squadra Aquilotti Small - Pall. Lissone Rosso" loading="lazy">
-  <p class="upd" id="upd">Ultimo aggiornamento: 19 dicembre 2026, 20:32</p>
+  <p class="upd" id="upd">Ultimo aggiornamento: 19 dicembre 2026, 20:38</p>
 
   <nav class="tabs" aria-label="Sezioni">
     <a href="#calendario" id="t-cal" aria-current="true">Calendario Rosso</a>
@@ -388,13 +388,9 @@ html.js .view[hidden] { display:none; }
       <div class="team us">LISSONE ROSSO</div>
       <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">17</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">10</span><span class="tbox us">16</span><span class="tbox us">10</span><span class="tbox">4</span><span class="tbox us">12</span><span class="tbox us">14</span></div></div>
-      <div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">18 - 66</span>
-      
-    </div></div>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali, totale a destra</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span><span class="tbox tbox-tot">18</span></div><div class="tprow"><span class="tbox us">10</span><span class="tbox us">16</span><span class="tbox us">10</span><span class="tbox">4</span><span class="tbox us">12</span><span class="tbox us">14</span><span class="tbox tbox-tot us">66</span></div></div>
+      </div>
       <div class="foot">
         <span class="tag">Trasferta</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Scuola%20Rodari%20%C2%B7%20Via%20Nenni%2C%20Desio" target="_blank" rel="noopener">Palestra Scuola Rodari · Via Nenni, Desio</a>
@@ -418,13 +414,9 @@ html.js .view[hidden] { display:none; }
       <div class="team">NUOVO BASKET GROANE 2005</div>
       <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) NUOVO BASKET GROANE 2005">10</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div></div>
-      <div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">43 - 22</span>
-      
-    </div></div>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali, totale a destra</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span><span class="tbox tbox-tot us">43</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span><span class="tbox tbox-tot">22</span></div></div>
+      </div>
       <div class="foot">
         <span class="tag">Casa</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Parri%20%C2%B7%20Via%20Montegrappa%2C%20Muggi%C3%B2" target="_blank" rel="noopener">Palestra Parri · Via Montegrappa, Muggiò</a>
@@ -448,13 +440,9 @@ html.js .view[hidden] { display:none; }
       <div class="team us">LISSONE ROSSO</div>
       <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">15</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow"><span class="tbox">1</span><span class="tbox">0</span><span class="tbox">6</span><span class="tbox">4</span><span class="tbox">3</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">12</span><span class="tbox us">6</span><span class="tbox">6</span><span class="tbox us">6</span><span class="tbox us">8</span><span class="tbox">2</span></div></div>
-      <div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">18 - 40</span>
-      
-    </div></div>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali, totale a destra</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">1</span><span class="tbox">0</span><span class="tbox">6</span><span class="tbox">4</span><span class="tbox">3</span><span class="tbox">4</span><span class="tbox tbox-tot">18</span></div><div class="tprow"><span class="tbox us">12</span><span class="tbox us">6</span><span class="tbox">6</span><span class="tbox us">6</span><span class="tbox us">8</span><span class="tbox">2</span><span class="tbox tbox-tot us">40</span></div></div>
+      </div>
       <div class="foot">
         <span class="tag">Trasferta</span>
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palazzetto%20Don%20Ghezzi%20%C2%B7%20Via%20Manzoni%2023%2C%20Cesano%20Maderno" target="_blank" rel="noopener">Palazzetto Don Ghezzi · Via Manzoni 23, Cesano Maderno</a>
@@ -682,13 +670,9 @@ html.js .view[hidden] { display:none; }
       <div class="team us">LISSONE ROSSO</div>
       <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">17</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">10</span><span class="tbox us">16</span><span class="tbox us">10</span><span class="tbox">4</span><span class="tbox us">12</span><span class="tbox us">14</span></div></div>
-      <div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">18 - 66</span>
-      
-    </div></div>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali, totale a destra</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span><span class="tbox tbox-tot">18</span></div><div class="tprow"><span class="tbox us">10</span><span class="tbox us">16</span><span class="tbox us">10</span><span class="tbox">4</span><span class="tbox us">12</span><span class="tbox us">14</span><span class="tbox tbox-tot us">66</span></div></div>
+      </div>
       <div class="foot">
         
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Scuola%20Rodari%20%C2%B7%20Via%20Nenni%2C%20Desio" target="_blank" rel="noopener">Palestra Scuola Rodari · Via Nenni, Desio</a>
@@ -784,13 +768,9 @@ html.js .view[hidden] { display:none; }
       <div class="team">NUOVO BASKET GROANE 2005</div>
       <div class="score ro" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) NUOVO BASKET GROANE 2005">10</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span></div></div>
-      <div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">43 - 22</span>
-      
-    </div></div>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali, totale a destra</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">2</span><span class="tbox us">8</span><span class="tbox us">10</span><span class="tbox us">13</span><span class="tbox">0</span><span class="tbox us">10</span><span class="tbox tbox-tot us">43</span></div><div class="tprow"><span class="tbox">6</span><span class="tbox">6</span><span class="tbox">0</span><span class="tbox">4</span><span class="tbox">2</span><span class="tbox">4</span><span class="tbox tbox-tot">22</span></div></div>
+      </div>
       <div class="foot">
         
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palestra%20Parri%20%C2%B7%20Via%20Montegrappa%2C%20Muggi%C3%B2" target="_blank" rel="noopener">Palestra Parri · Via Montegrappa, Muggiò</a>
@@ -838,13 +818,9 @@ html.js .view[hidden] { display:none; }
       <div class="team us">LISSONE ROSSO</div>
       <div class="score ro win" aria-label="Punteggio ufficiale (regola 3-2-1 a tempo) LISSONE ROSSO">15</div>
     </div>
-      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow"><span class="tbox">1</span><span class="tbox">0</span><span class="tbox">6</span><span class="tbox">4</span><span class="tbox">3</span><span class="tbox">4</span></div><div class="tprow"><span class="tbox us">12</span><span class="tbox us">6</span><span class="tbox">6</span><span class="tbox us">6</span><span class="tbox us">8</span><span class="tbox">2</span></div></div>
-      <div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">18 - 40</span>
-      
-    </div></div>
+      <div class="tempi"><span class="tempi-label">Tempi (6/6) · canestri reali, totale a destra</span>
+      <div class="tptable"><div class="tprow"><span class="tbox">1</span><span class="tbox">0</span><span class="tbox">6</span><span class="tbox">4</span><span class="tbox">3</span><span class="tbox">4</span><span class="tbox tbox-tot">18</span></div><div class="tprow"><span class="tbox us">12</span><span class="tbox us">6</span><span class="tbox">6</span><span class="tbox us">6</span><span class="tbox us">8</span><span class="tbox">2</span><span class="tbox tbox-tot us">40</span></div></div>
+      </div>
       <div class="foot">
         
         <a class="maploc" href="https://www.google.com/maps/search/?api=1&amp;query=Palazzetto%20Don%20Ghezzi%20%C2%B7%20Via%20Manzoni%2023%2C%20Cesano%20Maderno" target="_blank" rel="noopener">Palazzetto Don Ghezzi · Via Manzoni 23, Cesano Maderno</a>
@@ -1096,7 +1072,7 @@ html.js .view[hidden] { display:none; }
       
       <div class="foot" style="margin-top:2px"><span>Gara 18849</span></div>
     </div></article></div></div></div>
-    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 19 dicembre 2026, 20:32</p>
+    <p class="src" id="src">Fonte: FIP · Aquilotti Small, Girone Bianco · aggiornato al 19 dicembre 2026, 20:38</p>
   </section>
 
   <section class="view" id="allenamenti">
@@ -1488,7 +1464,7 @@ const GARE = [
 ];
 const GIORNATA_DATA = {"1": "2026-11-14", "2": "2026-11-21", "3": "2026-11-28", "4": "2026-12-12", "5": "2026-12-19", "6": "2027-01-09", "7": "2027-01-16"};
 const PUNTI_FIP = {"AURORA DESIO 94 BLU": 0, "NUOVO BASKET GROANE 2005": 0, "KENNEDY": 0, "POB Binzago SMALL": 0, "GIRAVOLTA": 0, "LISSONE ROSSO": 0, "BASKET CESANO SEVESO BIANCO": 0};
-const AGGIORNATO = "19 dicembre 2026, 20:32";
+const AGGIORNATO = "19 dicembre 2026, 20:38";
 /* Loghi (facoltativo): cartella "loghi" accanto a index.html, es. 'LISSONE ROSSO': 'loghi/lissone-rosso.png' */
 const LOGHI = {
   'LISSONE ROSSO': 'loghi/lissone-rosso.png',
@@ -1621,24 +1597,27 @@ function matchCard(g,opts){
   let tempiHtml='';
   if(tp){
     const mine=g.a==='LISSONE ROSSO'?0:1;
-    const cellRow=idx=>g.tp.map(p=>{
-      const mv=p[idx], ov=p[1-idx];
-      const winCls=(mv>ov&&idx===mine)?' us':'';
-      return `<span class="tbox${winCls}">${mv}</span>`;
-    }).join('');
-    // Totale canestri reali: utile soprattutto quando il punteggio ufficiale
-    // (regola 3-2-1) è in parità, per sapere subito chi ha segnato di più.
+    // Totale canestri reali come "settima colonna" affiancata ai tempi: utile
+    // soprattutto quando il punteggio ufficiale (regola 3-2-1) è in parità,
+    // per sapere subito chi ha segnato di più.
+    const tot=[tp.ra,tp.rb];
+    const cellRow=idx=>{
+      const boxes=g.tp.map(p=>{
+        const mv=p[idx], ov=p[1-idx];
+        const winCls=(mv>ov&&idx===mine)?' us':'';
+        return `<span class="tbox${winCls}">${mv}</span>`;
+      }).join('');
+      const totWinCls=(tot[idx]>tot[1-idx]&&idx===mine)?' us':'';
+      return `${boxes}<span class="tbox tbox-tot${totWinCls}">${tot[idx]}</span>`;
+    };
     const pareggioUff=pa===pb;
     const leadSide=tp.ra>tp.rb?'a':(tp.rb>tp.ra?'b':'');
     const leadName=leadSide==='a'?g.a:(leadSide==='b'?g.b:'');
-    const totaliHtml=`<div class="totali">
-      <span class="tempi-label">Canestri totali</span>
-      <span class="totali-val">${tp.ra} - ${tp.rb}</span>
-      ${pareggioUff&&leadSide?`<span class="totali-hint${leadName==='LISSONE ROSSO'?' us':''}">avanti ${leadName}</span>`:''}
-    </div>`;
-    tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (${g.tp.length}/6) · canestri reali</span>
+    const hintHtml=pareggioUff&&leadSide
+      ?`<div class="totali-hint${leadName==='LISSONE ROSSO'?' us':''}">Pari a tempi: avanti nei canestri ${leadName}</div>`:'';
+    tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (${g.tp.length}/6) · canestri reali, totale a destra</span>
       <div class="tptable"><div class="tprow">${cellRow(0)}</div><div class="tprow">${cellRow(1)}</div></div>
-      ${totaliHtml}</div>`;
+      ${hintHtml}</div>`;
   }
   const dateBlock=dt
     ?`<div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="day">${dt.getDate()}</span><span class="mon">${MON[dt.getMonth()]}</span>${g.t?`<span class="time">${g.t}</span>`:''}</div>`
