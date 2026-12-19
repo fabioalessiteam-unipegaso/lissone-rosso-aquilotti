@@ -261,6 +261,10 @@ body::after {
 .tprow { display:flex; gap:4px; }
 .tbox { width:26px; height:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:var(--surface2); border:1px solid var(--line2); color:var(--muted); }
 .tbox.us { background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); color:var(--blue-light); }
+.totali { display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.totali-val { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; color:var(--ink); }
+.totali-hint { font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface2); border:1px solid var(--line2); border-radius:999px; padding:2px 9px; text-transform:uppercase; letter-spacing:.03em; }
+.totali-hint.us { color:var(--blue-light); background:rgba(232,57,47,.15); border-color:rgba(232,57,47,.35); }
 .match.next { border-color: rgba(255,122,32,0.5); box-shadow: 0 0 0 1px rgba(255,122,32,0.2), inset 0 0 20px rgba(255,122,32,0.04); }
 .match.live { border-color: rgba(255,122,32,0.6); animation: live-pulse 1.8s ease-in-out infinite; }
 @keyframes live-pulse {
@@ -549,8 +553,19 @@ function matchCard(g,opts){
       const winCls=(mv>ov&&idx===mine)?' us':'';
       return `<span class="tbox${winCls}">${mv}</span>`;
     }).join('');
+    // Totale canestri reali: utile soprattutto quando il punteggio ufficiale
+    // (regola 3-2-1) è in parità, per sapere subito chi ha segnato di più.
+    const pareggioUff=pa===pb;
+    const leadSide=tp.ra>tp.rb?'a':(tp.rb>tp.ra?'b':'');
+    const leadName=leadSide==='a'?g.a:(leadSide==='b'?g.b:'');
+    const totaliHtml=`<div class="totali">
+      <span class="tempi-label">Canestri totali</span>
+      <span class="totali-val">${tp.ra} - ${tp.rb}</span>
+      ${pareggioUff&&leadSide?`<span class="totali-hint${leadName==='LISSONE ROSSO'?' us':''}">avanti ${leadName}</span>`:''}
+    </div>`;
     tempiHtml=`<div class="tempi"><span class="tempi-label">Tempi (${g.tp.length}/6) · canestri reali</span>
-      <div class="tptable"><div class="tprow">${cellRow(0)}</div><div class="tprow">${cellRow(1)}</div></div></div>`;
+      <div class="tptable"><div class="tprow">${cellRow(0)}</div><div class="tprow">${cellRow(1)}</div></div>
+      ${totaliHtml}</div>`;
   }
   const dateBlock=dt
     ?`<div class="date"><span class="dow">${DOW[dt.getDay()]}</span><span class="day">${dt.getDate()}</span><span class="mon">${MON[dt.getMonth()]}</span>${g.t?`<span class="time">${g.t}</span>`:''}</div>`
